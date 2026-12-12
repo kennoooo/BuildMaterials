@@ -5,7 +5,6 @@
         WindowStartupLocation="CenterScreen" Icon="Resources/icon.ico"
         FontFamily="Calibri" FontSize="14" Background="{StaticResource MainBackground}">
     <Window.Resources>
-        <!-- Выделенный товар обводится акцентным цветом -->
         <Style x:Key="ProductItemStyle" TargetType="ListBoxItem">
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Margin" Value="0,0,0,6" />
@@ -35,7 +34,6 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Шапка: логотип, название, ФИО пользователя (правый верхний угол) -->
         <Border Grid.Row="0" Background="{StaticResource AdditionalBackground}" Padding="12,8">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -57,7 +55,6 @@
             </Grid>
         </Border>
 
-        <!-- Поиск, сортировка, фильтрация (менеджер и администратор) -->
         <WrapPanel x:Name="ToolPanel" Grid.Row="1" Margin="12,10,12,0">
             <StackPanel Orientation="Horizontal" Margin="0,0,16,6">
                 <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,6,0" />
@@ -85,7 +82,6 @@
             </StackPanel>
         </WrapPanel>
 
-        <!-- Кнопки: заказы, добавление, удаление -->
         <WrapPanel Grid.Row="2" Margin="12,6,12,8">
             <Button x:Name="OrdersButton" Content="Заказы" Margin="0,0,8,0" Click="OrdersButton_Click" />
             <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click" />
