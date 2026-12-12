@@ -1,0 +1,59 @@
+﻿<Window x:Class="BuildMaterials.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар — ООО «СтройМатериалы»" Height="780" Width="820" MinHeight="500" MinWidth="720"
+        WindowStartupLocation="CenterOwner" Icon="Resources/icon.ico"
+        FontFamily="Calibri" FontSize="14" Background="{StaticResource MainBackground}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource AdditionalBackground}" Padding="12,8">
+            <TextBlock x:Name="HeaderTextBlock" FontSize="18" FontWeight="Bold" Foreground="{StaticResource HeaderTextBrush}" />
+        </Border>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12">
+            <Button Content="Сохранить" Width="140" Click="SaveButton_Click" />
+            <Button Content="Назад" Width="110" Margin="0" Style="{StaticResource SecondaryButton}" Click="BackButton_Click" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="16,4,16,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="330" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+            <TextBlock x:Name="IdLabel" Text="ID товара" Margin="0,8,0,2" />
+            <TextBox x:Name="IdTextBox" Height="30" IsReadOnly="True" Background="#EEEEEE" VerticalContentAlignment="Center" />
+            <TextBlock Text="Артикул *" Margin="0,8,0,2" />
+            <TextBox x:Name="ArticleTextBox" Height="30" MaxLength="20" VerticalContentAlignment="Center" />
+            <TextBlock Text="Наименование товара *" Margin="0,8,0,2" />
+            <TextBox x:Name="NameTextBox" Height="30" MaxLength="300" VerticalContentAlignment="Center" />
+            <TextBlock Text="Категория товара *" Margin="0,8,0,2" />
+            <ComboBox x:Name="CategoryComboBox" Height="30" DisplayMemberPath="CategoryName" VerticalContentAlignment="Center" />
+            <TextBlock Text="Описание товара" Margin="0,8,0,2" />
+            <TextBox x:Name="DescriptionTextBox" Height="90" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+            <TextBlock Text="Производитель *" Margin="0,8,0,2" />
+            <ComboBox x:Name="ManufacturerComboBox" Height="30" DisplayMemberPath="ManufacturerName" VerticalContentAlignment="Center" />
+            <TextBlock Text="Поставщик *" Margin="0,8,0,2" />
+            <TextBox x:Name="SupplierTextBox" Height="30" VerticalContentAlignment="Center" ToolTip="Если поставщика нет в базе, он будет добавлен" />
+            <TextBlock Text="Цена, руб. * (можно с копейками, не меньше 0)" Margin="0,8,0,2" />
+            <TextBox x:Name="PriceTextBox" Height="30" VerticalContentAlignment="Center" />
+            <TextBlock Text="Единица измерения *" Margin="0,8,0,2" />
+            <TextBox x:Name="UnitTextBox" Height="30" MaxLength="20" VerticalContentAlignment="Center" ToolTip="Например: шт." />
+            <TextBlock Text="Количество на складе * (целое, не меньше 0)" Margin="0,8,0,2" />
+            <TextBox x:Name="QuantityTextBox" Height="30" VerticalContentAlignment="Center" />
+            <TextBlock Text="Действующая скидка, % * (от 0 до 100)" Margin="0,8,0,2" />
+            <TextBox x:Name="DiscountTextBox" Height="30" VerticalContentAlignment="Center" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Фото товара" Margin="0,8,0,2" />
+                    <Border BorderBrush="Black" BorderThickness="1" Width="310" Height="210" HorizontalAlignment="Left">
+                        <Image x:Name="PhotoImage" Stretch="Uniform" Margin="3" />
+                    </Border>
+                    <Button Content="Выбрать фото..." Margin="0,10,0,0" HorizontalAlignment="Left" Click="ChoosePhotoButton_Click" />
+                    <TextBlock Text="Фото сохраняется в папку Images рядом с приложением и уменьшается до 300×200 пикселей."
+                               TextWrapping="Wrap" Foreground="DimGray" Margin="0,8,0,0" />
+                    <TextBlock Text="* — обязательные поля" Foreground="DimGray" Margin="0,16,0,0" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

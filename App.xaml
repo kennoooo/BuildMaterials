@@ -1,0 +1,47 @@
+﻿<Application x:Class="BuildMaterials.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="LoginWindow.xaml">
+    <Application.Resources>
+        <!-- Руководство по стилю: основной фон, дополнительный фон, акцент -->
+        <SolidColorBrush x:Key="MainBackground" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="AdditionalBackground" Color="#DAA520" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#B8860B" />
+        <SolidColorBrush x:Key="HeaderTextBrush" Color="Black" />
+        <SolidColorBrush x:Key="ButtonTextBrush" Color="Black" />
+
+        <!-- Кнопка целевого действия (акцентный цвет) -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource ButtonTextBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.85" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Второстепенная кнопка (дополнительный фон) -->
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource AdditionalBackground}" />
+            <Setter Property="Foreground" Value="{StaticResource HeaderTextBrush}" />
+        </Style>
+    </Application.Resources>
+</Application>

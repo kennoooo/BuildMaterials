@@ -1,0 +1,30 @@
+﻿<Window x:Class="BuildMaterials.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ — ООО «СтройМатериалы»" Height="560" Width="560" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterOwner" Icon="Resources/icon.ico"
+        FontFamily="Calibri" FontSize="14" Background="{StaticResource MainBackground}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource AdditionalBackground}" Padding="12,8">
+            <TextBlock x:Name="HeaderTextBlock" FontSize="18" FontWeight="Bold" Foreground="{StaticResource HeaderTextBrush}" />
+        </Border>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12">
+            <Button Content="Сохранить" Width="140" Click="SaveButton_Click" />
+            <Button Content="Назад" Width="110" Margin="0" Style="{StaticResource SecondaryButton}" Click="BackButton_Click" />
+        </StackPanel>
+        <StackPanel Margin="20,6,20,0">
+            <TextBlock Text="Артикул заказа * (артикул, количество, артикул, количество...)" Margin="0,8,0,2" />
+            <TextBox x:Name="ArticleTextBox" Height="30" VerticalContentAlignment="Center"
+                     ToolTip="Например: G843H5, 1, S432T5, 2" />
+            <TextBlock Text="Статус заказа *" Margin="0,10,0,2" />
+            <ComboBox x:Name="StatusComboBox" Height="30" DisplayMemberPath="StatusName" VerticalContentAlignment="Center" />
+            <TextBlock Text="Адрес пункта выдачи *" Margin="0,10,0,2" />
+            <ComboBox x:Name="PointComboBox" Height="30" DisplayMemberPath="Address" VerticalContentAlignment="Center" />
+            <TextBlock Text="Дата заказа *" Margin="0,10,0,2" />
+            <DatePicker x:Name="OrderDatePicker" Height="30" VerticalContentAlignment="Center" />
+            <TextBlock Text="Дата выдачи *" Margin="0,10,0,2" />
+            <DatePicker x:Name="DeliveryDatePicker" Height="30" VerticalContentAlignment="Center" />
+            <TextBlock Text="* — обязательные поля" Foreground="DimGray" Margin="0,14,0,0" />
+        </StackPanel>
+    </DockPanel>
+</Window>

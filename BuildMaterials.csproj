@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>BuildMaterials</RootNamespace>
+    <AssemblyName>BuildMaterials</AssemblyName>
+    <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.4.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- логотип, заглушка и иконка встраиваются в exe -->
+    <Resource Include="Resources\icon.png" />
+    <Resource Include="Resources\icon.ico" />
+    <Resource Include="Resources\picture.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- фотографии товаров лежат рядом с exe (папка Images), путь к ним хранится в БД -->
+    <Content Include="Images\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Security" />
+  </ItemGroup>
+
+</Project>
