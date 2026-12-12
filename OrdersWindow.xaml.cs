@@ -17,7 +17,6 @@ namespace BuildMaterials
             InitializeComponent();
             UserNameTextBlock.Text = Core.CurrentUser.FullName;
             RoleTextBlock.Text = Core.CurrentUser.Roles.RoleName;
-            // просматривать заказы может менеджер и администратор, менять — только администратор
             isAdmin = Core.CurrentUser.Roles.RoleName == "Администратор";
             AddButton.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
             DeleteButton.Visibility = isAdmin ? Visibility.Visible : Visibility.Collapsed;
@@ -55,7 +54,6 @@ namespace BuildMaterials
             OpenEditor(null);
         }
 
-        /// <summary>Двойной щелчок по заказу открывает форму редактирования (только для администратора).</summary>
         private void OrderItem_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             ListBoxItem item = sender as ListBoxItem;
@@ -94,7 +92,6 @@ namespace BuildMaterials
             try
             {
                 Orders order = selected.Order;
-                // сначала удаляется состав заказа, затем сам заказ
                 Core.DB.OrderItems.RemoveRange(order.OrderItems.ToList());
                 Core.DB.Orders.Remove(order);
                 Core.DB.SaveChanges();

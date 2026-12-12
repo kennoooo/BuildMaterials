@@ -29,7 +29,6 @@ namespace BuildMaterials
             UpdateList();
         }
 
-        /// <summary>Настраивает интерфейс под роль: гость и клиент только смотрят, менеджер ищет и фильтрует, администратор ещё и редактирует.</summary>
         private void ApplyRole()
         {
             string roleName = "Гость";
@@ -63,13 +62,11 @@ namespace BuildMaterials
             }
             catch (Exception)
             {
-                // ошибка подключения будет показана при загрузке товаров
             }
             FilterComboBox.ItemsSource = items;
             FilterComboBox.SelectedIndex = 0;
         }
 
-        /// <summary>Загружает товары из базы данных вместе со связанными справочниками.</summary>
         private void LoadProducts()
         {
             try
@@ -90,7 +87,6 @@ namespace BuildMaterials
             }
         }
 
-        /// <summary>Применяет поиск, фильтр и сортировку одновременно (все условия читаются из элементов управления).</summary>
         private void UpdateList()
         {
             if (!isReady)
@@ -105,7 +101,6 @@ namespace BuildMaterials
                 string query = SearchTextBox.Text.Trim().ToLower();
                 if (query != string.Empty)
                 {
-                    // каждое слово запроса должно встретиться хотя бы в одном текстовом поле товара
                     string[] words = query.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                     result = result.Where(p => words.All(word => p.SearchText.Contains(word)));
                 }
@@ -164,7 +159,6 @@ namespace BuildMaterials
             OpenEditor(null);
         }
 
-        /// <summary>Двойной щелчок по товару открывает форму редактирования (только для администратора).</summary>
         private void ProductItem_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             ListBoxItem item = sender as ListBoxItem;
@@ -175,7 +169,6 @@ namespace BuildMaterials
             }
         }
 
-        /// <summary>Открывает форму добавления (product == null) или редактирования; одновременно может быть открыта только одна форма.</summary>
         private void OpenEditor(Products product)
         {
             if (ProductEditWindow.IsOpened)

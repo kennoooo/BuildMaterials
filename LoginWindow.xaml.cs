@@ -13,7 +13,6 @@ namespace BuildMaterials
             LoginTextBox.Focus();
         }
 
-        /// <summary>Проверяет логин и пароль по таблице Users и открывает список товаров.</summary>
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             string login = LoginTextBox.Text.Trim();

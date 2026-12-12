@@ -2,7 +2,6 @@
 
 namespace BuildMaterials
 {
-    /// <summary>Окна сообщений с понятным заголовком и пиктограммой нужного типа.</summary>
     internal static class UserMessages
     {
         public static void Error(string text, string title = "Ошибка")
@@ -20,7 +19,6 @@ namespace BuildMaterials
             MessageBox.Show(text, title, MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        /// <summary>Предупреждение о необратимой операции с выбором «Да/Нет».</summary>
         public static bool Confirm(string text, string title = "Подтверждение")
         {
             return MessageBox.Show(text, title, MessageBoxButton.YesNo, MessageBoxImage.Question,

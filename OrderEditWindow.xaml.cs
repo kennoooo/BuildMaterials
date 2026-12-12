@@ -33,7 +33,6 @@ namespace BuildMaterials
             }
         }
 
-        /// <summary>Подгружает в поля формы данные выбранного заказа из БД.</summary>
         private void FillFields()
         {
             ArticleTextBox.Text = OrderComposition.ToText(editedOrder);
@@ -43,10 +42,6 @@ namespace BuildMaterials
             DeliveryDatePicker.SelectedDate = editedOrder.DeliveryDate;
         }
 
-        /// <summary>
-        /// Разбирает строку «артикул, количество, артикул, количество» в словарь «ID товара → количество».
-        /// Ошибки добавляются в список errors.
-        /// </summary>
         private static Dictionary<int, int> ParseComposition(string text, List<string> errors)
         {
             Dictionary<int, int> result = new Dictionary<int, int>();
@@ -65,7 +60,6 @@ namespace BuildMaterials
                 return result;
             }
 
-            // сравнение артикулов без учёта регистра
             Dictionary<string, Products> products = Core.DB.Products.ToList()
                 .ToDictionary(p => p.Article.ToUpperInvariant(), p => p);
 
@@ -166,7 +160,6 @@ namespace BuildMaterials
             }
         }
 
-        /// <summary>Приводит состав заказа в БД к введённому: лишние позиции удаляются, новые добавляются, количество обновляется.</summary>
         private static void ApplyComposition(Orders order, Dictionary<int, int> composition)
         {
             List<OrderItems> existing = order.OrderItems.ToList();

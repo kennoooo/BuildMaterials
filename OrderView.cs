@@ -2,7 +2,6 @@
 
 namespace BuildMaterials
 {
-    /// <summary>Заказ в виде, удобном для вывода в списке.</summary>
     internal class OrderView
     {
         public OrderView(Orders order)
@@ -12,7 +11,6 @@ namespace BuildMaterials
 
         public Orders Order { get; private set; }
 
-        /// <summary>Артикул заказа: «артикул, количество, артикул, количество...».</summary>
         public string Article
         {
             get { return OrderComposition.ToText(Order); }
@@ -39,7 +37,6 @@ namespace BuildMaterials
         }
     }
 
-    /// <summary>Преобразование состава заказа в строку и обратно.</summary>
     internal static class OrderComposition
     {
         public static string ToText(Orders order)

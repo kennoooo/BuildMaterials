@@ -6,7 +6,6 @@ using System.Windows.Media.Imaging;
 
 namespace BuildMaterials
 {
-    /// <summary>Работа с фотографиями товаров: загрузка, уменьшение до 300x200, удаление.</summary>
     internal static class ImageHelper
     {
         public const string ImagesFolder = "Images";
@@ -18,7 +17,6 @@ namespace BuildMaterials
             get { return AppDomain.CurrentDomain.BaseDirectory; }
         }
 
-        /// <summary>Картинка товара; если фото нет или файл не найден — заглушка picture.png из ресурсов.</summary>
         public static ImageSource Load(string relativePath)
         {
             try
@@ -34,7 +32,6 @@ namespace BuildMaterials
             }
             catch (Exception)
             {
-                // повреждённый файл — показываем заглушку
             }
 
             return LoadPlaceholder();
@@ -47,7 +44,6 @@ namespace BuildMaterials
             return placeholder;
         }
 
-        /// <summary>Загрузка с полным чтением файла в память, чтобы файл не блокировался (его можно заменить/удалить).</summary>
         public static BitmapImage LoadFromFile(string fullPath)
         {
             BitmapImage image = new BitmapImage();
@@ -60,7 +56,6 @@ namespace BuildMaterials
             return image;
         }
 
-        /// <summary>Сохраняет выбранное фото в папку Images рядом с приложением (не больше 300x200) и возвращает относительный путь для БД.</summary>
         public static string SaveResized(string sourceFile, string namePrefix)
         {
             BitmapSource source = LoadFromFile(sourceFile);
@@ -103,7 +98,6 @@ namespace BuildMaterials
             }
             catch (IOException)
             {
-                // файл занят другим процессом — не критично, товар уже сохранён
             }
         }
 
